@@ -1,52 +1,100 @@
 # Hidden Diversity of Talpid Moles — Supplementary Materials
 
-This directory contains supplementary data and code for the paper "Unraveling hidden species diversity of talpid moles using phylogenomics and skull-based deep learning." It includes morphometric analyses of talpid mole skulls (Parascaptor, Euroscaptor) using both geometric and measurement-based approaches.
+This repository contains supplementary data and code for the paper "Unraveling hidden species diversity of talpid moles using phylogenomics and skull-based deep learning." It includes phylogenomic data (UCE loci alignments) and morphometric analyses of talpid mole skulls (Parascaptor, Euroscaptor) using both geometric and measurement-based approaches.
 
 ## Overview
+- **Phylogenomic data**: Alignments of 2989 UCE loci across 66 species for phylogenetic reconstruction.
 - **Geometric morphometrics** (ventral cranium outlines): EFA, PCA, CVA, and visualization.
 - **Measurement-based morphometrics**: Data cleaning, statistics, log10 transformations, PCA/CVA analyses, and visualization.
-- **Reproducibility**: Pre-saved R workspaces for fast reproduction of results.
 
 ## Directory Structure
 
-- `geometric_morphometrics/`
-  - `Parascaptor_V_JPG/`, `Euroscaptor_V_JPG/`: Raw ventral skull images (one per specimen).
-  - `Parascaptor_V_JPG_OUT/`, `Euroscaptor_V_JPG_OUT/`: Processed single-specimen outline outputs.
-  - `R_Data/`: Pre-saved R workspaces (`Parascaptor_skull_ventral.RData`, `Euroscaptor_skull_ventral.RData`).
-  - `testcode-ventral.Rmd`: Main workflow for outline extraction and downstream analyses.
+### `alignments_data/`
+Contains phylogenomic data for the study:
+- `2989_genes_66_taxon.zip`: Alignments of 2989 UCE (Ultra-Conserved Element) loci across 66 species.
 
-- `measurement-based_morphometrics/`
-  - `Parascaptor.R`, `Euroscaptor.R`: Measurement-based morphometric analysis scripts (including PCA, CVA, convex hull visualization).
-  - `*.xlsx`: Measurement tables (raw and log10-transformed), e.g., `euroscaptor_1023.xlsx`, `para_log10.xlsx`.
+### `geometric_morphometrics/`
+Ventral skull outline-based morphometric analyses:
+- `Parascaptor_V_JPG/`, `Euroscaptor_V_JPG/`: Raw ventral skull images (one per specimen).
+- `Parascaptor_V_JPG_OUT/`, `Euroscaptor_V_JPG_OUT/`: Processed single-specimen outline outputs.
+- `R_Data/`: Pre-saved R workspaces (`Parascaptor_skull_ventral.RData`, `Euroscaptor_skull_ventral.RData`) for fast reproduction of results.
+- `testcode-ventral.Rmd`: Complete workflow R Markdown script for outline extraction, EFA, PCA, CVA, and visualization.
 
-- `LICENSE`, `README.md`: License and documentation files.
+### `measurement-based_morphometrics/`
+Cranial measurement-based morphometric analyses:
+- `Parascaptor.R`, `Euroscaptor.R`: Analysis scripts for measurement-based morphometrics (including PCA, CVA, convex hull visualization).
+- `Parascaptor_1023.xlsx`, `euroscaptor_1023.xlsx`: Raw cranial measurement tables.
+- `para_log10.xlsx`, `euroscaptor_log10.xlsx`: Log10-transformed measurement data for analyses.
 
-## Geometric Morphometrics
-- Main entry point: `geometric_morphometrics/testcode-ventral.Rmd` (from images to EFA, PCA, CVA, and visualization).
-- Required R packages: `outlineR`, `Momocs`, `geomorph`, `ggplot2`, `dplyr`, `patchwork`, `ggfortify`, `Morpho`, `shapes`, `tibble`, `plotly`.
-- Precomputed `.RData` files in `R_Data/` can be loaded directly to skip repeated calculations.
+### Other Files
+- `LICENSE`: License information for this repository.
+- `README.md`: This documentation file.
 
-## Measurement-Based Morphometrics
-- Main scripts: `measurement-based_morphometrics/Parascaptor.R`, `Euroscaptor.R`
-  - Includes data import, cleaning, PCA, CVA, convex hull visualization, etc.
-- Data tables: `*.xlsx`, e.g., `para_log10.xlsx`, `euroscaptor_1023.xlsx`.
-- Required R packages: `dplyr`, `ggplot2`, `readxl`, `Morpho`, `MASS`, `tidyr`.
 
-## Data Notes
-- Image file naming convention: `Genus#species#specimenID#source#s#v.jpg`
-  - `#s#v` indicates ventral skull view; flags like `#p` denote broken skull.
-- Processed outputs in `*_OUT/` are one-to-one with input images for outline extraction.
-- Measurement tables are in Excel format, including both raw and transformed data.
+## Usage and Workflow
 
-## Dependencies
-- R >= 4.2
-- Recommended R packages:
-  - `outlineR`, `Momocs`, `geomorph`, `shapes`, `tibble`, `plotly`, `Morpho`, `ggfortify`, `dplyr`, `patchwork`, `ggplot2`, `MASS`, `tidyr`, `readxl`
+### Phylogenomic Analyses
+1. Extract `alignments_data/2989_genes_66_taxon.zip` to access individual UCE locus alignments.
+2. Use phylogenetic software (e.g., RAxML, IQ-TREE, ASTRAL) for concatenated or coalescent-based tree inference.
+3. Apply species delimitation methods (e.g., BPP, STACEY) using these alignments.
 
-## Reproducibility & Analysis Workflow
-- Load `.RData` files from `R_Data/` for instant reproduction of main results.
-- Run `geometric_morphometrics/testcode-ventral.Rmd` for the full image-to-analysis pipeline.
-- Run `measurement-based_morphometrics/Parascaptor.R` or `Euroscaptor.R` for measurement-based analyses and visualization.
+### Geometric Morphometrics
+1. **Quick start with pre-computed results**: Load `.RData` files from `geometric_morphometrics/R_Data/` in R for instant access to all analyses.
+   ```r
+   load("geometric_morphometrics/R_Data/Parascaptor_skull_ventral.RData")
+   load("geometric_morphometrics/R_Data/Euroscaptor_skull_ventral.RData")
+   ```
 
-## License
-See the LICENSE file for terms of use.
+2. **Full pipeline from raw images**: Open and run `geometric_morphometrics/testcode-ventral.Rmd` in RStudio.
+   - Extracts outlines from ventral skull images.
+   - Performs Elliptical Fourier Analysis (EFA).
+   - Conducts PCA and CVA.
+   - Generates publication-quality visualizations.
+
+3. **Required R packages**:
+   ```r
+   install.packages(c("outlineR", "Momocs", "geomorph", "ggplot2", "dplyr",
+                      "patchwork", "ggfortify", "Morpho", "shapes",
+                      "tibble", "plotly"))
+   ```
+
+### Measurement-Based Morphometrics
+1. Run analysis scripts in `measurement-based_morphometrics/`:
+   ```r
+   source("measurement-based_morphometrics/Parascaptor.R")
+   source("measurement-based_morphometrics/Euroscaptor.R")
+   ```
+
+2. These scripts perform:
+   - Data import and cleaning from Excel files.
+   - Log10 transformation of measurements.
+   - Principal Component Analysis (PCA).
+   - Canonical Variate Analysis (CVA).
+   - Convex hull visualization for group comparisons.
+
+3. **Required R packages**:
+   ```r
+   install.packages(c("dplyr", "ggplot2", "readxl", "Morpho",
+                      "MASS", "tidyr"))
+   ```
+
+## Data Format and Conventions
+
+### Image File Naming
+Skull images follow the naming convention: `Genus#species#specimenID#source#s#v.jpg`
+- `#s#v`: Indicates ventral skull view.
+- Special flags (e.g., `#p`): Denote specimen conditions (e.g., broken skull).
+
+### Measurement Tables
+- Excel format (`.xlsx`) containing cranial measurements.
+- Both raw measurements and log10-transformed data are provided.
+- Column headers indicate specific cranial dimensions measured.
+
+### Output Files
+- Processed outline files in `*_OUT/` directories correspond one-to-one with input images.
+- `.RData` files contain complete analysis objects and can be loaded for immediate visualization or further analysis.
+
+## System Requirements
+- **R** >= 4.2
+- **RStudio** (recommended for `.Rmd` files)
+- Sufficient RAM for loading all morphometric data (minimum 8GB recommended)
